@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/styles.css">
+  <script src="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/_ds_bundle.js"></script>
+  <style>
+    :root, :host { color-scheme: light; }
+    .pcx { display: flex; flex-direction: column; background: #FFFFFF; border-radius: 8px; overflow: hidden; font-family: Roboto, system-ui, sans-serif; height: 100%; }
+    .pcx-imgwrap { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: #F2F2F0; }
+    .pcx-img { width: 100%; height: 100%; object-fit: cover; transition: transform 200ms ease; }
+    .pcx:hover .pcx-img { transform: scale(1.03); }
+    .pcx-add { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 44px; margin-top: 4px; border: none; border-radius: 8px; background: #191919; color: #FFFFFF; font-family: Roboto, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 150ms ease; }
+    .pcx-add:hover { background: #FF6C0A; }
+    .pcx-avisame { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 44px; margin-top: 4px; border: 1px solid #E3E3E3; border-radius: 8px; background: #FFFFFF; color: #3E3E3E; font-family: Roboto, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 150ms ease; }
+    .pcx-avisame:hover { background: #F0F0F0; }
+  </style>
+</helmet>
+
+<div class="pcx" style="opacity: {{ rootOpacity }};">
+  <div class="pcx-imgwrap">
+    <sc-if value="{{ hasCategory }}" hint-placeholder-val="{{ true }}">
+      <span style="position: absolute; top: 8px; left: 8px; z-index: 2; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: #191919; color: #FFFFFF; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;">{{ category }}</span>
+    </sc-if>
+    <sc-if value="{{ hasBadge }}" hint-placeholder-val="{{ false }}">
+      <span style="position: absolute; top: 8px; right: 8px; z-index: 2; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: #FF6C0A; color: #FFFFFF; font-size: 11px; font-weight: 600; letter-spacing: 0.02em;">{{ badgeLabel }}</span>
+    </sc-if>
+    <sc-if value="{{ outOfStock }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; background: rgba(25,25,25,0.55); color: #FFFFFF; font-size: 15px; font-weight: 600;">Agotado</div>
+    </sc-if>
+    <img class="pcx-img" src="{{ image }}" alt="{{ title }}">
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px; padding: 14px;">
+    <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #858585;">{{ brand }}</span>
+    <span style="font-size: 15px; line-height: 1.4; color: #191919; min-height: 42px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{ title }}</span>
+
+    <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 2px;">
+      <span style="{{ priceStyle }}">{{ priceLabel }}</span>
+      <sc-if value="{{ hasDiscount }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 14px; color: #AAAAAA; text-decoration: line-through;">{{ originalLabel }}</span>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ outOfStock }}" hint-placeholder-val="{{ false }}">
+      <button class="pcx-avisame" onClick="{{ onAdd }}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        Sin stock · Avísame
+      </button>
+    </sc-if>
+    <sc-if value="{{ inStock }}" hint-placeholder-val="{{ true }}">
+      <button class="pcx-add" onClick="{{ onAdd }}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        Agregar al carrito
+      </button>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 289, &quot;height&quot;: 410}, &quot;image&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;brand&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Montana&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;title&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Black 400ml — Shock orange&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;category&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;GRAFFITI&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;price&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 4890, &quot;tsType&quot;: &quot;number&quot;}, &quot;originalPrice&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 5490, &quot;tsType&quot;: &quot;number&quot;}, &quot;badge&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;object&quot;}, &quot;outOfStock&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;}, &quot;onAdd&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;function&quot;}}">
+const clp = (n) => '$' + Number(n || 0).toLocaleString('es-CL');
+
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const price = p.price;
+    const original = p.originalPrice;
+    const hasDiscount = original && original > price;
+    const badge = p.badge || null;
+    const oos = !!p.outOfStock;
+
+    return {
+      rootOpacity: oos ? 0.7 : 1,
+      image: p.image,
+      title: p.title || p.name || '',
+      brand: p.brand || '',
+      category: p.category || '',
+      hasCategory: !!p.category,
+      hasBadge: !!badge,
+      badgeLabel: badge ? badge.label : '',
+      priceLabel: clp(price),
+      priceStyle: 'font-size: 18px; font-weight: 700; color: ' + (hasDiscount ? '#BE4C00' : '#191919') + ';',
+      hasDiscount: !!hasDiscount,
+      originalLabel: hasDiscount ? clp(original) : '',
+      outOfStock: oos,
+      inStock: !oos,
+      onAdd: (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } if (typeof p.onAdd === 'function') p.onAdd(e); },
+    };
+  }
+}
+</script>
+</body>
+</html>

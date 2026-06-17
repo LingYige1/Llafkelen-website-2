@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/styles.css">
+  <script src="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/_ds_bundle.js"></script>
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="prefetch" href="carrito.dc.html">
+  <link rel="prefetch" href="categoria.dc.html">
+  <style>:root, :host { color-scheme: light; }</style>
+</helmet>
+
+<div style="background: #F2F2F0; min-height: 100vh; font-family: Roboto, system-ui, sans-serif;">
+
+  <dc-import name="Navbar" cart-count="{{ cartCount }}" active="arte" hint-size="100%,64px"></dc-import>
+
+  <!-- breadcrumb -->
+  <div style="max-width: 1280px; margin: 0 auto; padding: 20px 32px 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #858585; flex-wrap: wrap;">
+    <a href="Home.dc.html" style="color: #858585; text-decoration: none;" style-hover="color: #FF6C0A;">Inicio</a>
+    <span style="color: #CECECB;">›</span>
+    <a href="categoria.dc.html?cat=arte" style="color: #858585; text-decoration: none;" style-hover="color: #FF6C0A;">Arte y Graffiti</a>
+    <span style="color: #CECECB;">›</span>
+    <a href="categoria.dc.html?cat=arte" style="color: #858585; text-decoration: none;" style-hover="color: #FF6C0A;">Latas</a>
+    <span style="color: #CECECB;">›</span>
+    <span style="color: #191919;">Montana Black 400ml</span>
+  </div>
+
+  <!-- main: gallery + info -->
+  <section class="r-prod r-sec" style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 0; display: grid; grid-template-columns: 45% 55%; gap: 48px; align-items: start;">
+
+    <!-- gallery -->
+    <div style="display: flex; gap: 12px;">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="4">
+          <button onClick="{{ t.onClick }}" aria-label="Ver imagen" style="{{ t.style }}"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23E3E3E3'/%3E%3Cg fill='none' stroke='%23AAAAAA' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='32' y='37' width='36' height='27' rx='3'/%3E%3Ccircle cx='43' cy='47' r='3.5'/%3E%3Cpath d='M32 60 l11-11 6 6 8-8 11 11'/%3E%3C/g%3E%3C/svg%3E" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block;"></button>
+        </sc-for>
+      </div>
+      <div style="flex: 1; aspect-ratio: 3 / 4; background: #FFFFFF; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23E3E3E3'/%3E%3Cg fill='none' stroke='%23AAAAAA' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='32' y='37' width='36' height='27' rx='3'/%3E%3Ccircle cx='43' cy='47' r='3.5'/%3E%3Cpath d='M32 60 l11-11 6 6 8-8 11 11'/%3E%3C/g%3E%3C/svg%3E" alt="Montana Black 400ml — Shock orange" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+    </div>
+
+    <!-- info -->
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #858585;">Montana</span>
+      <h1 style="margin: 0; font-size: 32px; font-weight: 700; line-height: 1.1; color: #191919;">Black 400ml — Shock orange</h1>
+
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; color: #858585;">
+        <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Rating" value="{{ rating }}" read-only="{{ true }}" size="{{ starSize }}" hint-size="100px,20px"></x-import>
+        <a href="#resenas" style="color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">34 reseñas</a>
+        <span style="color: #CECECB;">·</span>
+        <span>SKU MTN-BLK-400-SHO</span>
+      </div>
+
+      <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+        <span style="font-size: 28px; font-weight: 700; color: #FF6C0A;">$4.890</span>
+        <span style="font-size: 18px; color: #AAAAAA; text-decoration: line-through;">$5.490</span>
+        <span style="font-size: 13px; font-weight: 600; color: #BE4C00; background: #FFEDE2; border-radius: 4px; padding: 4px 8px;">Ahorras $600</span>
+      </div>
+      <span style="font-size: 14px; color: #858585;">Incluye IVA · Despacho gratis sobre $50.000</span>
+
+      <div style="height: 1px; background: #E3E3E3; margin: 4px 0;"></div>
+
+      <!-- color selector -->
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 15px; font-weight: 600; color: #191919;">Color</span>
+          <span style="font-size: 14px; color: #858585;">{{ colorName }}</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <sc-for list="{{ colorOptions }}" as="c" hint-placeholder-count="7"><x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Swatch" color="{{ c.color }}" aria-label="{{ c.label }}" active="{{ c.active }}" unavailable="{{ c.unavailable }}" on-click="{{ c.onClick }}" size="{{ swatchSize }}" hint-size="36px,36px"></x-import></sc-for>
+        </div>
+      </div>
+
+      <!-- quantity + add -->
+      <div style="display: flex; align-items: center; gap: 12px; margin-top: 4px;">
+        <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.QuantitySelector" value="{{ qty }}" on-change="{{ setQty }}" max="{{ stock }}" hint-size="136px,40px"></x-import>
+        <div style="flex: 1;">
+          <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Button" variant="primary" size="lg" full-width="{{ true }}" price="$4.890" on-click="{{ addToCart }}" hint-size="100%,56px">Agregar al carrito</x-import>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #5F5F5F;">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #00A551; display: inline-block;"></span>
+        En stock · 18 unidades
+      </div>
+
+      <!-- benefits -->
+      <div style="background: #FFFFFF; border: 1px solid #E3E3E3; border-radius: 8px; padding: 4px 20px; margin-top: 8px;">
+        <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="4">
+          <div style="{{ b.rowStyle }}">
+            <span style="color: #FF6C0A; flex-shrink: 0; margin-top: 2px;">{{ b.icon }}</span>
+            <span><span style="display: block; font-size: 14px; font-weight: 600; color: #191919;">{{ b.title }}</span><span style="display: block; font-size: 13px; color: #858585; margin-top: 2px;">{{ b.desc }}</span></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- lower: ficha + related -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 0;">
+    <div style="background: #FFFFFF; border: 1px solid #E3E3E3; border-radius: 8px; padding: 8px 24px; max-width: 720px;">
+      <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Accordion" items="{{ fichaItems }}" hint-size="100%,64px"></x-import>
+    </div>
+
+    <h3 style="margin: 56px 0 24px; font-size: 26px; font-weight: 700; color: #191919;">También te puede interesar</h3>
+    <div class="r-rel" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+      <sc-for list="{{ related }}" as="p" hint-placeholder-count="4">
+        <a href="producto.dc.html" style="text-decoration: none; color: inherit; display: block;">
+          <dc-import name="ProductCardX" image="{{ p.image }}" brand="{{ p.brand }}" title="{{ p.name }}" category="{{ p.category }}" price="{{ p.price }}" original-price="{{ p.originalPrice }}" badge="{{ p.badge }}" on-add="{{ p.onAdd }}" hint-size="100%,400px"></dc-import>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- reviews -->
+  <section id="resenas" style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 32px;">
+    <h3 style="margin: 0 0 24px; font-size: 26px; font-weight: 700; color: #191919;">Reseñas</h3>
+    <div class="r-rev" style="display: grid; grid-template-columns: 280px 1fr; gap: 48px; align-items: start;">
+      <!-- summary -->
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; align-items: baseline; gap: 10px;">
+          <span style="font-size: 48px; font-weight: 700; color: #191919;">4,6</span>
+          <span style="font-size: 14px; color: #858585;">de 34 reseñas</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <sc-for list="{{ reviewBars }}" as="r" hint-placeholder-count="5">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 13px; color: #858585; width: 36px;">{{ r.label }}</span>
+              <span style="flex: 1; height: 8px; background: #E3E3E3; border-radius: 4px; overflow: hidden;"><span style="{{ r.barStyle }}"></span></span>
+              <span style="font-size: 13px; color: #858585; width: 32px; text-align: right;">{{ r.pct }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top: 4px;">
+          <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Button" variant="secondary" size="md" on-click="{{ openRate }}" hint-size="100%,48px">Calificar este producto</x-import>
+        </div>
+      </div>
+
+      <!-- list -->
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <sc-for list="{{ reviews }}" as="rv" hint-placeholder-count="3">
+          <div style="display: flex; gap: 16px; padding: 20px 0; border-bottom: 1px solid #E3E3E3;">
+            <span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: #191919; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600;">{{ rv.initial }}</span>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span style="font-size: 15px; font-weight: 600; color: #191919;">{{ rv.name }}</span>
+                <span style="font-size: 13px; color: #858585;">{{ rv.date }}</span>
+              </div>
+              <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Rating" value="{{ rv.stars }}" read-only="{{ true }}" size="{{ reviewStar }}" hint-size="90px,16px"></x-import>
+              <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.6; color: #3E3E3E;">{{ rv.text }}</p>
+            </div>
+          </div>
+        </sc-for>
+        <div style="margin-top: 16px;">
+          <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Button" variant="ghost" size="md" on-click="{{ noop }}" hint-size="auto,48px">Cargar más reseñas</x-import>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+
+  <sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ false }}">
+    <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Toast" variant="success" title="{{ toastTitle }}" on-close="{{ clearToast }}" hint-size="320px,80px">{{ toastBody }}</x-import>
+  </sc-if>
+
+  <!-- rating drawer -->
+  <div style="{{ rateOverlayStyle }}" onClick="{{ closeRate }}"></div>
+  <aside style="{{ ratePanelStyle }}" aria-label="Calificar producto">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #191919;">Calificar producto</h3>
+      <button onClick="{{ closeRate }}" aria-label="Cerrar" style="display: flex; border: none; background: transparent; color: #858585; cursor: pointer; padding: 4px;" style-hover="color: #191919;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <sc-if value="{{ rateFormOpen }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; background: #F2F2F0; border-radius: 8px;">
+          <div style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 8px; background: #E3E3E3; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AAAAAA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="8.5" cy="10" r="1.5"></circle><path d="M21 15l-5-5L5 19"></path></svg></div>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #858585;">Montana</span>
+            <span style="font-size: 14px; font-weight: 600; color: #191919;">Black 400ml — Shock orange</span>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #858585;">Cuéntanos qué te pareció. No necesitas registrarte — basta con tu correo.</p>
+
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-size: 14px; font-weight: 600; color: #191919;">Tu calificación</span>
+          <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Rating" value="{{ rateStars }}" on-change="{{ setRateStars }}" size="{{ rateStarSize }}" hint-size="170px,30px"></x-import>
+        </div>
+
+        <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Input" label="Tu correo" type="email" value="{{ rateEmail }}" on-change="{{ setRateEmail }}" placeholder="tucorreo@mail.cl" hint-size="100%,72px"></x-import>
+        <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Input" label="Tu nombre (opcional)" value="{{ rateName }}" on-change="{{ setRateName }}" placeholder="Cómo te firmamos" hint-size="100%,72px"></x-import>
+
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 14px; font-weight: 500; color: #191919;">Tu reseña</span>
+          <textarea value="{{ rateText }}" onChange="{{ setRateText }}" placeholder="¿Qué te gustó? ¿Lo recomiendas?" rows="4" style="width: 100%; box-sizing: border-box; resize: vertical; padding: 12px 14px; font-family: Roboto, sans-serif; font-size: 15px; color: #191919; background: #FFFFFF; border: 1px solid #E3E3E3; border-radius: 8px; outline: none;" style-focus="border: 2px solid #FF6C0A;"></textarea>
+        </div>
+
+        <sc-if value="{{ rateError }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 13px; color: #D92D20;">{{ rateErrorMsg }}</span>
+        </sc-if>
+
+        <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Button" variant="primary" size="lg" full-width="{{ true }}" on-click="{{ submitRate }}" hint-size="100%,56px">Enviar reseña</x-import>
+        <span style="font-size: 12px; line-height: 1.5; color: #AAAAAA; text-align: center;">Usamos tu correo solo para validar la reseña. No creamos ninguna cuenta.</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ rateDone }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 40px 8px;">
+        <span style="width: 64px; height: 64px; border-radius: 50%; background: #191919; display: flex; align-items: center; justify-content: center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+        <h4 style="margin: 0; font-size: 20px; font-weight: 700; color: #191919;">¡Gracias por tu reseña!</h4>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #858585;">La publicamos al tiro. Tu opinión ayuda caleta a la comunidad.</p>
+        <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Button" variant="secondary" size="md" on-click="{{ closeRate }}" hint-size="auto,48px">Listo</x-import>
+      </div>
+    </sc-if>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const PH = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23E3E3E3'/%3E%3Cg fill='none' stroke='%23AAAAAA' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='32' y='37' width='36' height='27' rx='3'/%3E%3Ccircle cx='43' cy='47' r='3.5'/%3E%3Cpath d='M32 60 l11-11 6 6 8-8 11 11'/%3E%3C/g%3E%3C/svg%3E";
+
+const COLORS = [
+  { label: 'Negro', hex: '#191919' },
+  { label: 'Blanco', hex: '#FFFFFF', unavailable: true },
+  { label: 'Shock orange', hex: '#FF6C0A' },
+  { label: 'Rojo', hex: '#E1251B' },
+  { label: 'Azul', hex: '#0090D0' },
+  { label: 'Verde', hex: '#00A551' },
+  { label: 'Plata', hex: '#B0B0A1' },
+];
+
+function cartAdd(item, qty) {
+  qty = qty || 1;
+  var s; try { s = JSON.parse(localStorage.getItem('llaf_checkout_v1')) || {}; } catch (e) { s = {}; }
+  var items = Array.isArray(s.items) ? s.items : [];
+  var ex = items.find(function(i){ return i.id === item.id; });
+  if (ex) ex.qty += qty;
+  else items.push({ id: item.id, name: item.name, variant: item.variant || '', unit: item.unit, qty: qty });
+  s.items = items;
+  try { localStorage.setItem('llaf_checkout_v1', JSON.stringify(s)); } catch (e) {}
+  return items.reduce(function(a,i){ return a + (i.qty||0); }, 0);
+}
+
+class Component extends DCLogic {
+  state = { thumb: 0, color: 'Shock orange', qty: 1,
+    cartCount: (function(){ try { var s = JSON.parse(localStorage.getItem('llaf_checkout_v1')) || {}; return Array.isArray(s.items) ? s.items.reduce(function(a,i){return a+(i.qty||0);},0) : 0; } catch(e){ return 0; } })(),
+    toast: null,
+    rateOpen: false, rateStars: 0, rateEmail: '', rateName: '', rateText: '', rateError: '', rateDone: false, myReviews: [] };
+
+  componentWillUnmount() { if (this._toastT) clearTimeout(this._toastT); }
+
+  submitRate() {
+    const stars = this.state.rateStars;
+    const email = this.state.rateEmail.trim();
+    if (stars < 1) { this.setState({ rateError: 'Elige cuántas estrellas le das.' }); return; }
+    if (!/^.+@.+\..+$/.test(email)) { this.setState({ rateError: 'Ingresa un correo válido para validar tu reseña.' }); return; }
+    const months = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    const d = new Date();
+    const date = d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+    const name = this.state.rateName.trim() || (email.split('@')[0]);
+    const review = { initial: name.charAt(0).toUpperCase(), name: name, date: date, stars: stars, text: this.state.rateText.trim() || 'Sin comentario.' };
+    this.setState(s => ({ myReviews: [review, ...s.myReviews], rateDone: true, rateError: '' }));
+  }
+
+  addToCart() {
+    const s = this.state;
+    const count = cartAdd({ id: 'mtn-black-' + s.color, name: 'Montana Black 400ml — ' + s.color, variant: 'Montana · 400 ml', unit: 4890 }, s.qty);
+    this.setState({ cartCount: count, toast: { title: 'Agregado al carrito', body: 'Montana Black 400ml — ' + s.color + ' (' + s.qty + ')' } });
+    if (this._toastT) clearTimeout(this._toastT);
+    this._toastT = setTimeout(() => this.setState({ toast: null }), 3000);
+  }
+
+  renderVals() {
+    const thumb = this.state.thumb;
+    const thumbs = [0, 1, 2, 3].map(i => ({
+      onClick: () => this.setState({ thumb: i }),
+      style: 'width: 72px; aspect-ratio: 3 / 4; padding: 0; border-radius: 8px; overflow: hidden; cursor: pointer; background: #FFFFFF; border: 2px solid ' + (i === thumb ? '#FF6C0A' : '#E3E3E3') + ';',
+    }));
+
+    const colorOptions = COLORS.map(c => ({
+      color: c.hex,
+      label: c.label,
+      active: this.state.color === c.label,
+      unavailable: !!c.unavailable,
+      onClick: () => { if (!c.unavailable) this.setState({ color: c.label }); },
+    }));
+
+    const benefits = [
+      { icon: '🚚', title: 'Envío gratis sobre $50.000', desc: '2–4 días hábiles a todo Chile' },
+      { icon: '🏪', title: 'Retira en tienda Barros Arana 971', desc: 'Disponible hoy entre 10:00 y 20:00' },
+      { icon: '↩', title: 'Cambio en 10 días', desc: 'Producto cerrado, en su empaque original' },
+      { icon: '💬', title: 'WhatsApp directo', desc: 'Te responde el equipo de la tienda' },
+    ].map((b, i, arr) => ({
+      ...b,
+      rowStyle: 'display: flex; gap: 12px; padding: 16px 0;' + (i < arr.length - 1 ? ' border-bottom: 1px solid #E3E3E3;' : ''),
+    }));
+
+    const mkRelated = (brand, name, category, price, originalPrice, badge) => ({
+      image: PH, name, brand, category, price, originalPrice, badge,
+      onAdd: (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } const count = cartAdd({ id: 'rel-' + name, name: name, variant: brand, unit: price }, 1); this.setState({ cartCount: count, toast: { title: 'Agregado al carrito', body: name } }); if (this._toastT) clearTimeout(this._toastT); this._toastT = setTimeout(() => this.setState({ toast: null }), 3000); },
+    });
+
+    const reviewBars = [
+      { label: '5 ★', pct: 72 }, { label: '4 ★', pct: 18 }, { label: '3 ★', pct: 6 }, { label: '2 ★', pct: 2 }, { label: '1 ★', pct: 2 },
+    ].map(r => ({ label: r.label, pct: r.pct + '%', barStyle: 'display: block; height: 100%; width: ' + r.pct + '%; background: #FF6C0A;' }));
+
+    const t = this.state.toast;
+    const open = this.state.rateOpen;
+
+    const staticReviews = [
+      { initial: 'C', name: 'Camilo R.', date: '8 jun 2026', stars: 5, text: 'El shock orange rinde caleta y el color queda potente. Llegó al tiro a Concepción, recomendado.' },
+      { initial: 'F', name: 'Fran T.', date: '2 jun 2026', stars: 5, text: 'Buena presión, ideal para rellenos grandes. La compré con caps fat y quedó perfecta.' },
+      { initial: 'M', name: 'Matías L.', date: '27 may 2026', stars: 4, text: 'Buena pintura, aunque el naranjo es más encendido de lo que esperaba. Igual cumple.' },
+    ];
+
+    return {
+      ph: PH,
+      cartCount: this.state.cartCount,
+
+      openRate: () => this.setState({ rateOpen: true, rateDone: false, rateError: '' }),
+      closeRate: () => this.setState({ rateOpen: false }),
+      rateOverlayStyle: 'position: fixed; inset: 0; background: rgba(25,25,25,0.5); z-index: 1000; transition: opacity 200ms ease; opacity: ' + (open ? '1' : '0') + '; pointer-events: ' + (open ? 'auto' : 'none') + ';',
+      ratePanelStyle: 'position: fixed; top: 0; right: 0; height: 100%; width: 420px; max-width: 92vw; box-sizing: border-box; background: #FFFFFF; border-left: 1px solid #E3E3E3; z-index: 1001; padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; transition: transform 250ms ease; transform: translateX(' + (open ? '0' : '100%') + ');',
+      rateFormOpen: open && !this.state.rateDone,
+      rateDone: this.state.rateDone,
+      rateStars: this.state.rateStars, rateStarSize: 28,
+      setRateStars: (v) => this.setState({ rateStars: v, rateError: '' }),
+      rateEmail: this.state.rateEmail, setRateEmail: (e) => this.setState({ rateEmail: e.target.value, rateError: '' }),
+      rateName: this.state.rateName, setRateName: (e) => this.setState({ rateName: e.target.value }),
+      rateText: this.state.rateText, setRateText: (e) => this.setState({ rateText: e.target.value }),
+      rateError: !!this.state.rateError, rateErrorMsg: this.state.rateError,
+      submitRate: () => this.submitRate(),
+      rating: 5, starSize: 18, reviewStar: 15,
+      thumbs,
+      colorOptions, colorName: this.state.color, swatchSize: 36,
+      qty: this.state.qty, setQty: (n) => this.setState({ qty: n }), stock: 18,
+      addToCart: () => this.addToCart(),
+      benefits,
+      fichaItems: [
+        { q: 'Ficha técnica', a: 'Marca: Montana Colors (MTN). Capacidad: 400 ml. Acabado: mate. Presión: alta. Compatibilidad de cap: universal — válvula estándar para caps fat y skinny.' },
+      ],
+      related: [
+        mkRelated('Montana', 'Pack 12 caps surtidos para spray', 'GRAFFITI', 7990, null, { variant: 'new', label: 'Nuevo' }),
+        mkRelated('POSCA', 'Marcador POSCA PC-5M — Azul', 'GRAFFITI', 3290, 3990, { variant: 'promo', label: '-18%' }),
+        mkRelated('MTN', 'Lata MTN 94 RV-252 — Verde pradera', 'GRAFFITI', 4290, null, null),
+        mkRelated('Grog', 'Chorreador Mini 10 FMP Grog', 'GRAFFITI', 6500, null, null),
+      ],
+      reviewBars,
+      reviews: [...this.state.myReviews, ...staticReviews],
+      noop: () => {},
+      toastOpen: !!t,
+      toastTitle: t ? t.title : '',
+      toastBody: t ? t.body : '',
+      clearToast: () => this.setState({ toast: null }),
+    };
+  }
+}
+</script>
+</body>
+</html>

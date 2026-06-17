@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/styles.css">
+  <script src="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/_ds_bundle.js"></script>
+  <link rel="stylesheet" href="responsive.css">
+  <style>:root, :host { color-scheme: light; }</style>
+</helmet>
+
+<div style="position: sticky; top: 0; z-index: 100; font-family: Roboto, system-ui, sans-serif;" onMouseLeave="{{ closeMenu }}">
+  <header style="background: #191919; height: 64px;">
+    <div style="max-width: 1280px; margin: 0 auto; height: 100%; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 32px;">
+
+      <!-- left: logo + nav -->
+      <div style="display: flex; align-items: center; gap: 24px;">
+        <button class="r-burger" onClick="{{ toggleMobile }}" aria-label="Menú" style="align-items: center; justify-content: center; width: 42px; height: 42px; border: none; background: transparent; color: #FFFFFF; border-radius: 8px; cursor: pointer;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <a href="Home.dc.html" aria-label="Llafkelen — inicio" style="display: flex; align-items: center;">
+          <img src="assets/logos/brand-white.svg" alt="Llafkelen" style="width: auto; height: 26px">
+        </a>
+        <nav class="r-nav-links" style="display: flex; align-items: center; gap: 26px; height: 64px;">
+          <a href="categoria.dc.html?cat=tabaqueria" onMouseEnter="{{ openTab }}" style="display: flex; align-items: center; height: 100%; white-space: nowrap; font-size: 15px; color: {{ tabColor }}; text-decoration: none; border-bottom: 2px solid {{ tabBorder }}; transition: color 150ms ease;" style-hover="color: #FF6C0A;">Tabaquería</a>
+          <a href="categoria.dc.html?cat=arte" onMouseEnter="{{ openArte }}" style="display: flex; align-items: center; height: 100%; white-space: nowrap; font-size: 15px; color: {{ arteColor }}; text-decoration: none; border-bottom: 2px solid {{ arteBorder }}; transition: color 150ms ease;" style-hover="color: #FF6C0A;">Arte y Graffiti</a>
+          <a href="categoria.dc.html?cat=vestuario" onMouseEnter="{{ openVest }}" style="display: flex; align-items: center; height: 100%; white-space: nowrap; font-size: 15px; color: {{ vestColor }}; text-decoration: none; border-bottom: 2px solid {{ vestBorder }}; transition: color 150ms ease;" style-hover="color: #FF6C0A;">Vestuario y Juguetería</a>
+          <a href="categoria.dc.html?cat=ofertas" onMouseEnter="{{ closeMenu }}" style="display: flex; align-items: center; height: 100%; white-space: nowrap; font-size: 15px; font-weight: 500; color: #FF6C0A; text-decoration: none; border-bottom: 2px solid transparent;" style-hover="color: #FFFFFF;">Ofertas</a>
+          <a href="blog.dc.html" onMouseEnter="{{ closeMenu }}" style="display: flex; align-items: center; height: 100%; white-space: nowrap; font-size: 15px; color: #FFFFFF; text-decoration: none; border-bottom: 2px solid transparent; transition: color 150ms ease;" style-hover="color: #FF6C0A;">Blog</a>
+        </nav>
+      </div>
+
+      <!-- right: search + cart -->
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button onClick="{{ toggleSearch }}" aria-label="Buscar" style="display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: none; background: transparent; color: #FFFFFF; border-radius: 8px; cursor: pointer; transition: background 150ms ease;" style-hover="background: #272727;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <a href="carrito.dc.html" aria-label="Carrito" style="position: relative; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; background: transparent; color: #FFFFFF; border-radius: 8px; text-decoration: none; transition: background 150ms ease;" style-hover="background: #272727;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span style="{{ badgeStyle }}">{{ cartCount }}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- mobile drawer -->
+  <sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="r-mobile-panel" style="position: absolute; top: 64px; left: 0; right: 0; background: #191919; border-top: 1px solid #272727; padding: 8px 0 16px;">
+      <a href="categoria.dc.html?cat=tabaqueria" style="display: block; padding: 14px 24px; font-size: 16px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #272727;">Tabaquería</a>
+      <a href="categoria.dc.html?cat=arte" style="display: block; padding: 14px 24px; font-size: 16px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #272727;">Arte y Graffiti</a>
+      <a href="categoria.dc.html?cat=vestuario" style="display: block; padding: 14px 24px; font-size: 16px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #272727;">Vestuario y Juguetería</a>
+      <a href="categoria.dc.html?cat=jugueteria" style="display: block; padding: 14px 24px; font-size: 16px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #272727;">Juguetería</a>
+      <a href="categoria.dc.html?cat=ofertas" style="display: block; padding: 14px 24px; font-size: 16px; font-weight: 500; color: #FF6C0A; text-decoration: none; border-bottom: 1px solid #272727;">Ofertas</a>
+      <a href="blog.dc.html" style="display: block; padding: 14px 24px; font-size: 16px; color: #FFFFFF; text-decoration: none;">Blog</a>
+    </div>
+  </sc-if>
+
+  <!-- search bar -->
+  <sc-if value="{{ searchOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="background: #191919; border-top: 1px solid #272727;">
+      <div style="max-width: 1280px; margin: 0 auto; padding: 14px 32px;">
+        <div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-radius: 8px; padding: 0 16px; height: 48px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#858585" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" placeholder="Busca sprays, caps, papelillos, poleras…" autofocus="true" style="flex: 1; border: none; outline: none; font-size: 15px; font-family: Roboto, sans-serif; color: #191919; background: transparent;">
+          <button onClick="{{ toggleSearch }}" aria-label="Cerrar" style="display: flex; border: none; background: transparent; color: #858585; cursor: pointer;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- megamenu: Tabaquería -->
+  <sc-if value="{{ tabOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; top: 64px; left: 0; right: 0; background: #FFFFFF; border-top: 1px solid #E3E3E3; border-bottom: 1px solid #E3E3E3;">
+      <div style="max-width: 1280px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 32px;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #858585;">Subcategorías</span>
+          <sc-for list="{{ tabSubs }}" as="s" hint-placeholder-count="3"><a href="categoria.dc.html?cat=tabaqueria" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">{{ s }}</a></sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #858585;">Marcas</span>
+          <a href="categoria.dc.html?cat=tabaqueria" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">OCB</a>
+          <a href="categoria.dc.html?cat=tabaqueria" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">Lion Rolling</a>
+          <a href="categoria.dc.html?cat=tabaqueria" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">Raw</a>
+          <a href="categoria.dc.html?cat=tabaqueria" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">Zippo</a>
+        </div>
+        <a href="categoria.dc.html?cat=tabaqueria" style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 180px; background: #191919; border-radius: 8px; padding: 20px; text-decoration: none; overflow: hidden;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.6);">Destacado</span>
+          <span style="font-size: 20px; font-weight: 700; color: #FFFFFF; margin-top: 4px;">Grinders &amp; pipas</span>
+          <span style="font-size: 14px; color: #FF6C0A; margin-top: 6px;">Ver colección →</span>
+        </a>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- megamenu: Arte y Graffiti -->
+  <sc-if value="{{ arteOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; top: 64px; left: 0; right: 0; background: #FFFFFF; border-top: 1px solid #E3E3E3; border-bottom: 1px solid #E3E3E3;">
+      <div style="max-width: 1280px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 32px;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #858585;">Subcategorías</span>
+          <sc-for list="{{ arteSubs }}" as="s" hint-placeholder-count="5"><a href="categoria.dc.html?cat=arte" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">{{ s }}</a></sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #858585;">Marcas</span>
+          <a href="categoria.dc.html?cat=arte" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">Montana</a>
+          <a href="categoria.dc.html?cat=arte" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">Molotow</a>
+          <a href="categoria.dc.html?cat=arte" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">POSCA</a>
+          <a href="categoria.dc.html?cat=arte" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">Krink</a>
+        </div>
+        <a href="categoria.dc.html?cat=arte" style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 180px; background: #FF6C0A; border-radius: 8px; padding: 20px; text-decoration: none; overflow: hidden;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.75);">Ahora</span>
+          <span style="font-size: 20px; font-weight: 700; color: #FFFFFF; margin-top: 4px;">30% en graffiti</span>
+          <span style="font-size: 14px; color: #191919; margin-top: 6px; font-weight: 600;">Aprovecha la semana →</span>
+        </a>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- megamenu: Vestuario y Juguetería -->
+  <sc-if value="{{ vestOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; top: 64px; left: 0; right: 0; background: #FFFFFF; border-top: 1px solid #E3E3E3; border-bottom: 1px solid #E3E3E3;">
+      <div style="max-width: 1280px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 32px;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #858585;">Subcategorías</span>
+          <sc-for list="{{ vestSubs }}" as="s" hint-placeholder-count="4"><a href="categoria.dc.html?cat=vestuario" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">{{ s }}</a></sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #858585;">Marcas</span>
+          <a href="categoria.dc.html?cat=jugueteria" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">Funko</a>
+          <a href="categoria.dc.html?cat=vestuario" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">Maui and Sons</a>
+          <a href="categoria.dc.html?cat=vestuario" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">Blunt</a>
+          <a href="categoria.dc.html?cat=vestuario" style="font-size: 15px; color: #191919; text-decoration: none;" style-hover="color: #FF6C0A;">Llafkelen</a>
+        </div>
+        <a href="categoria.dc.html?cat=jugueteria" style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 180px; background: #191919; border-radius: 8px; padding: 20px; text-decoration: none; overflow: hidden;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.6);">Nuevo</span>
+          <span style="font-size: 20px; font-weight: 700; color: #FFFFFF; margin-top: 4px;">Funko Pop! llegó</span>
+          <span style="font-size: 14px; color: #FF6C0A; margin-top: 6px;">Ver coleccionables →</span>
+        </a>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:320},&quot;cartCount&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:0,&quot;tsType&quot;:&quot;number&quot;},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;&quot;,&quot;tab&quot;,&quot;arte&quot;,&quot;vest&quot;],&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { openMenu: null, searchOpen: false, mobileOpen: false };
+
+  renderVals() {
+    const active = this.props.active || null;
+    const count = this.props.cartCount != null ? this.props.cartCount : 0;
+    const open = this.state.openMenu;
+    return {
+      cartCount: count,
+      badgeStyle: 'position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;display:flex;align-items:center;justify-content:center;background:#FF6C0A;color:#FFFFFF;font-size:11px;font-weight:700;border-radius:9px;box-sizing:border-box;' + (count > 0 ? '' : 'display:none;'),
+      searchOpen: this.state.searchOpen,
+      mobileOpen: this.state.mobileOpen,
+      toggleMobile: () => this.setState(s => ({ mobileOpen: !s.mobileOpen, searchOpen: false, openMenu: null })),
+      tabOpen: open === 'tab',
+      arteOpen: open === 'arte',
+      vestOpen: open === 'vest',
+      arteColor: active === 'arte' ? '#FF6C0A' : '#FFFFFF',
+      arteBorder: active === 'arte' ? '#FF6C0A' : 'transparent',
+      tabColor: active === 'tab' ? '#FF6C0A' : '#FFFFFF',
+      tabBorder: active === 'tab' ? '#FF6C0A' : 'transparent',
+      vestColor: active === 'vest' ? '#FF6C0A' : '#FFFFFF',
+      vestBorder: active === 'vest' ? '#FF6C0A' : 'transparent',
+      tabSubs: ['Pipas', 'Papelillos', 'Filtros', 'Grinders', 'Encendedores', 'Accesorios'],
+      arteSubs: ['Sprays', 'Markers', 'Caps', 'Libros y zines', 'Accesorios'],
+      vestSubs: ['Poleras', 'Gorros', 'Funko Pop!', 'Coleccionables', 'Accesorios'],
+      openTab: () => this.setState({ openMenu: 'tab' }),
+      openArte: () => this.setState({ openMenu: 'arte' }),
+      openVest: () => this.setState({ openMenu: 'vest' }),
+      closeMenu: () => this.setState({ openMenu: null }),
+      toggleSearch: () => this.setState(s => ({ searchOpen: !s.searchOpen, openMenu: null, mobileOpen: false })),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/styles.css">
+  <script src="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/_ds_bundle.js"></script>
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="prefetch" href="producto.dc.html">
+  <link rel="prefetch" href="carrito.dc.html">
+  <link rel="prefetch" href="Home.dc.html">
+  <style>:root, :host { color-scheme: light; }</style>
+</helmet>
+
+<div style="background: #F2F2F0; min-height: 100vh; font-family: Roboto, system-ui, sans-serif;">
+
+  <dc-import name="Navbar" cart-count="{{ cartCount }}" active="{{ navActive }}" hint-size="100%,64px"></dc-import>
+
+  <!-- breadcrumb -->
+  <div style="max-width: 1280px; margin: 0 auto; padding: 20px 32px 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #858585;">
+    <a href="Home.dc.html" style="color: #858585; text-decoration: none;" style-hover="color: #FF6C0A;">Inicio</a>
+    <span style="color: #CECECB;">›</span>
+    <span style="color: #191919;">{{ catTitle }}</span>
+  </div>
+
+  <!-- header banner -->
+  <section style="max-width: 1280px; margin: 16px auto 0; padding: 0 32px;">
+    <div style="position: relative; width: 100%; aspect-ratio: 16 / 4; min-height: 200px; border-radius: 8px; overflow: hidden; background: #211b14; display: flex; align-items: center;">
+      <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); opacity: 0.08;"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="8.5" cy="10" r="1.5"></circle><path d="M21 15l-5-5L5 19"></path></svg>
+      <div style="position: absolute; inset: 0; background: rgba(25,25,25,0.4);"></div>
+      <div style="position: relative; padding: 0 48px; display: flex; flex-direction: column; gap: 8px;">
+        <h2 style="margin: 0; font-size: 40px; font-weight: 700; line-height: 1.1; color: #FFFFFF;">{{ catTitle }}</h2>
+        <span style="font-size: 15px; color: #D5D5D0;">{{ resultLabel }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- main: sidebar + grid -->
+  <section class="r-cat r-sec" style="max-width: 1280px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: start;">
+
+    <!-- sidebar filters -->
+    <aside class="r-cat-side" style="position: sticky; top: 88px; display: {{ asideDisplay }}; flex-direction: column; gap: 20px;">
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #3E3E3E;">Subcategoría</span>
+        <sc-for list="{{ subOptions }}" as="o" hint-placeholder-count="5"><x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Checkbox" checked="{{ o.checked }}" on-change="{{ o.onChange }}" label="{{ o.label }}" hint-size="100%,26px"></x-import></sc-for>
+      </div>
+      <div style="height: 1px; background: #E3E3E3;"></div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #3E3E3E;">Marca</span>
+        <sc-for list="{{ brandOptions }}" as="o" hint-placeholder-count="8"><x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Checkbox" checked="{{ o.checked }}" on-change="{{ o.onChange }}" label="{{ o.label }}" hint-size="100%,26px"></x-import></sc-for>
+      </div>
+      <div style="height: 1px; background: #E3E3E3;"></div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #3E3E3E;">Color</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <sc-for list="{{ colorOptions }}" as="c" hint-placeholder-count="8"><x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Swatch" color="{{ c.color }}" aria-label="{{ c.label }}" active="{{ c.active }}" on-click="{{ c.onClick }}" size="{{ c.size }}" hint-size="28px,28px"></x-import></sc-for>
+        </div>
+      </div>
+      <div style="height: 1px; background: #E3E3E3;"></div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #3E3E3E;">Disponibilidad</span>
+        <sc-for list="{{ availOptions }}" as="o" hint-placeholder-count="2"><x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Checkbox" checked="{{ o.checked }}" on-change="{{ o.onChange }}" label="{{ o.label }}" hint-size="100%,26px"></x-import></sc-for>
+      </div>
+      <button onClick="{{ clearFilters }}" style="display: flex; align-items: center; gap: 6px; align-self: flex-start; background: transparent; border: none; padding: 4px 0; font-size: 14px; font-family: Roboto, sans-serif; color: #FF6C0A; cursor: pointer;" style-hover="color: #BE4C00;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+        Limpiar filtros
+      </button>
+    </aside>
+
+    <!-- product area -->
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <button class="r-filterbtn" onClick="{{ toggleFilters }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; background: #FFFFFF; border: 1px solid #E3E3E3; border-radius: 8px; font-size: 14px; font-weight: 500; font-family: Roboto, sans-serif; color: #191919; cursor: pointer;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+        {{ filterBtnLabel }}
+      </button>
+      <!-- toolbar -->
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+        <span style="font-size: 14px; color: #858585;">{{ resultLabel }}</span>
+        <div style="width: 220px;">
+          <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Select" value="{{ sortValue }}" on-change="{{ onSort }}" options="{{ sortOptions }}" placeholder="" hint-size="220px,48px"></x-import>
+        </div>
+      </div>
+
+      <!-- active filter chips -->
+      <sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <sc-for list="{{ activeChips }}" as="ch" hint-placeholder-count="2"><x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.FilterChip" active="{{ true }}" removable="{{ true }}" on-remove="{{ ch.onRemove }}" hint-size="auto,32px">{{ ch.label }}</x-import></sc-for>
+        </div>
+      </sc-if>
+
+      <!-- grid -->
+      <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+        <div class="r-cat-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+          <sc-for list="{{ visibleProducts }}" as="p" hint-placeholder-count="9">
+            <a href="producto.dc.html" style="text-decoration: none; color: inherit; display: block;">
+              <dc-import name="ProductCardX" image="{{ p.image }}" brand="{{ p.brand }}" title="{{ p.name }}" category="{{ p.category }}" price="{{ p.price }}" original-price="{{ p.originalPrice }}" badge="{{ p.badge }}" out-of-stock="{{ p.outOfStock }}" on-add="{{ p.onAdd }}" hint-size="100%,400px"></dc-import>
+            </a>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ showPager }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 24px;">
+          <button onClick="{{ onPrev }}" aria-label="Página anterior" style="{{ prevStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+          <sc-for list="{{ pageButtons }}" as="pg" hint-placeholder-count="2"><button onClick="{{ pg.onClick }}" style="{{ pg.style }}">{{ pg.label }}</button></sc-for>
+          <button onClick="{{ onNext }}" aria-label="Página siguiente" style="{{ nextStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 80px 24px; background: #FFFFFF; border: 1px solid #E3E3E3; border-radius: 8px; text-align: center;">
+          <span style="font-size: 17px; font-weight: 600; color: #191919;">Sin resultados</span>
+          <span style="font-size: 14px; color: #858585;">Prueba quitando algunos filtros.</span>
+          <button onClick="{{ clearFilters }}" style="margin-top: 4px; background: transparent; border: none; font-size: 14px; font-family: Roboto, sans-serif; color: #FF6C0A; cursor: pointer;">Limpiar filtros</button>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+
+  <sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ false }}">
+    <x-import component-from-global-scope="LlafkelenDesignSystem_adc01d.Toast" variant="success" title="{{ toastTitle }}" on-close="{{ clearToast }}" hint-size="320px,80px">{{ toastBody }}</x-import>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const PH = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23E3E3E3'/%3E%3Cg fill='none' stroke='%23AAAAAA' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='32' y='37' width='36' height='27' rx='3'/%3E%3Ccircle cx='43' cy='47' r='3.5'/%3E%3Cpath d='M32 60 l11-11 6 6 8-8 11 11'/%3E%3C/g%3E%3C/svg%3E";
+
+const COLORS = [
+  { key: 'negro', label: 'Negro', hex: '#191919' },
+  { key: 'blanco', label: 'Blanco', hex: '#FFFFFF' },
+  { key: 'naranja', label: 'Naranja', hex: '#FF6C0A' },
+  { key: 'rojo', label: 'Rojo', hex: '#E1251B' },
+  { key: 'azul', label: 'Azul', hex: '#0090D0' },
+  { key: 'verde', label: 'Verde', hex: '#00A551' },
+  { key: 'amarillo', label: 'Amarillo', hex: '#FFCB05' },
+  { key: 'morado', label: 'Morado', hex: '#6D28D9' },
+];
+const AVAIL = [{ key: 'stock', label: 'En stock' }, { key: 'oferta', label: 'En oferta' }];
+const PROMO = (label) => ({ variant: 'promo', label });
+const NEW = { variant: 'new', label: 'Nuevo' };
+
+const CATEGORIES = {
+  arte: {
+    title: 'Arte y Graffiti', tag: 'GRAFFITI',
+    subs: ['Latas', 'Marcadores', 'Caps', 'Croqueras y bastidores', 'Chorreadores', 'Accesorios'],
+    brands: ['Montana', 'MTN', 'Loop', 'POSCA', 'Molotow', 'Grog', 'Krack', 'Sakura', 'Canson'],
+    products: [
+      { id: 1, name: 'Montana Black 400ml — Shock orange', sub: 'Latas', brand: 'Montana', color: 'naranja', price: 4890, originalPrice: 5490, badge: PROMO('Oferta'), stock: true, n: 4 },
+      { id: 2, name: 'Spray Loop Colors 400ml — Negro', sub: 'Latas', brand: 'Loop', color: 'negro', price: 3990, originalPrice: null, badge: null, stock: true, n: 6 },
+      { id: 3, name: 'Lata MTN 94 RV-252 — Verde pradera', sub: 'Latas', brand: 'MTN', color: 'verde', price: 4290, originalPrice: null, badge: null, stock: true, n: 9 },
+      { id: 4, name: 'Pinturas 1lt Krack — Blanco satinado', sub: 'Latas', brand: 'Krack', color: 'blanco', price: 8990, originalPrice: null, badge: null, stock: true, n: 11 },
+      { id: 5, name: 'Marcador POSCA PC-5M — Azul', sub: 'Marcadores', brand: 'POSCA', color: 'azul', price: 3290, originalPrice: 3990, badge: PROMO('-18%'), stock: true, n: 5 },
+      { id: 6, name: 'Marcador Molotow ONE4ALL 127HS — Amarillo', sub: 'Marcadores', brand: 'Molotow', color: 'amarillo', price: 6490, originalPrice: null, badge: null, stock: true, n: 8 },
+      { id: 7, name: 'Chorreador Mini 10 FMP Grog', sub: 'Chorreadores', brand: 'Grog', color: 'negro', price: 6500, originalPrice: null, badge: null, stock: true, n: 7 },
+      { id: 8, name: 'Set Marcadores Sakura Pigma Micron x6', sub: 'Marcadores', brand: 'Sakura', color: 'negro', price: 12990, originalPrice: 14990, badge: NEW, stock: true, n: 2 },
+      { id: 9, name: 'Pack 12 caps surtidos para spray', sub: 'Caps', brand: 'Montana', color: 'negro', price: 7990, originalPrice: null, badge: NEW, stock: true, n: 10 },
+      { id: 10, name: 'Croquera Canson XL Bristol A3', sub: 'Croqueras y bastidores', brand: 'Canson', color: 'blanco', price: 14900, originalPrice: null, badge: null, stock: true, n: 3 },
+      { id: 11, name: 'Guantes nitrilo pack x50', sub: 'Accesorios', brand: 'Montana', color: 'negro', price: 3990, originalPrice: null, badge: null, stock: true, n: 12 },
+      { id: 12, name: 'Cap value pack Loop — Blanco', sub: 'Caps', brand: 'Loop', color: 'blanco', price: 5490, originalPrice: null, badge: null, stock: false, n: 1 },
+    ],
+  },
+  tabaqueria: {
+    title: 'Tabaquería', tag: 'TABACO',
+    subs: ['Tabaco', 'Papelillos', 'Filtros', 'Encendedores', 'Moledores', 'Pipas'],
+    brands: ['Stanley', 'Bristol', 'Madison', 'OCB', 'Lion Rolling Circus', 'RAW', 'Clipper', 'Zengaz'],
+    products: [
+      { id: 101, name: 'Tabaco Stanley Blackcurrant 50g', sub: 'Tabaco', brand: 'Stanley', color: 'morado', price: 6000, originalPrice: 6500, badge: PROMO('Oferta'), stock: true, n: 1 },
+      { id: 102, name: 'Tabaco Stanley Original 50g', sub: 'Tabaco', brand: 'Stanley', color: 'negro', price: 6000, originalPrice: 6500, badge: PROMO('Oferta'), stock: true, n: 2 },
+      { id: 103, name: 'Tabaco Bristol Frutilla 45g', sub: 'Tabaco', brand: 'Bristol', color: 'rojo', price: 5500, originalPrice: null, badge: null, stock: true, n: 3 },
+      { id: 104, name: 'Tabaco Madison Virginia 45g', sub: 'Tabaco', brand: 'Madison', color: 'amarillo', price: 6500, originalPrice: null, badge: null, stock: true, n: 4 },
+      { id: 105, name: 'Papelillos OCB Premium 1¼ x10', sub: 'Papelillos', brand: 'OCB', color: 'blanco', price: 5990, originalPrice: null, badge: NEW, stock: true, n: 5 },
+      { id: 106, name: 'Papelillos Lion Rolling Circus King Size', sub: 'Papelillos', brand: 'Lion Rolling Circus', color: 'naranja', price: 3490, originalPrice: null, badge: null, stock: true, n: 6 },
+      { id: 107, name: 'Filtros RAW slim x120', sub: 'Filtros', brand: 'RAW', color: 'blanco', price: 2490, originalPrice: null, badge: null, stock: true, n: 7 },
+      { id: 108, name: 'Encendedor Clipper clásico — Rojo', sub: 'Encendedores', brand: 'Clipper', color: 'rojo', price: 1990, originalPrice: null, badge: null, stock: true, n: 8 },
+      { id: 109, name: 'Encendedor Zengaz cromo mate', sub: 'Encendedores', brand: 'Zengaz', color: 'negro', price: 8990, originalPrice: null, badge: NEW, stock: true, n: 9 },
+      { id: 110, name: 'Moledor metálico 4 partes — 50mm', sub: 'Moledores', brand: 'RAW', color: 'negro', price: 12990, originalPrice: null, badge: null, stock: false, n: 10 },
+    ],
+  },
+  vestuario: {
+    title: 'Vestuario y accesorios', tag: 'VESTUARIO',
+    subs: ['Poleras', 'Polerones', 'Gorras y accesorios', 'Bananos y bolsos'],
+    brands: ['Llafkelen', 'Maui and Sons', 'Blunt', 'Element', 'Soulblime'],
+    products: [
+      { id: 201, name: 'Polera Llafkelen oversize negra', sub: 'Poleras', brand: 'Llafkelen', color: 'negro', price: 14990, originalPrice: null, badge: null, stock: true, n: 1 },
+      { id: 202, name: 'Polerón con capucha Llafkelen — Graff print', sub: 'Polerones', brand: 'Llafkelen', color: 'negro', price: 29990, originalPrice: 34990, badge: PROMO('Oferta'), stock: true, n: 2 },
+      { id: 203, name: 'Gorro beanie Blunt básico', sub: 'Gorras y accesorios', brand: 'Blunt', color: 'negro', price: 9990, originalPrice: null, badge: null, stock: true, n: 3 },
+      { id: 204, name: 'Jockey Maui and Sons clásico', sub: 'Gorras y accesorios', brand: 'Maui and Sons', color: 'azul', price: 12990, originalPrice: null, badge: NEW, stock: true, n: 4 },
+      { id: 205, name: 'Polera estampada Element', sub: 'Poleras', brand: 'Element', color: 'blanco', price: 16990, originalPrice: null, badge: null, stock: true, n: 5 },
+      { id: 206, name: 'Banano Soulblime urbano', sub: 'Bananos y bolsos', brand: 'Soulblime', color: 'negro', price: 13990, originalPrice: null, badge: null, stock: true, n: 6 },
+      { id: 207, name: 'Polerón crewneck Element — Gris', sub: 'Polerones', brand: 'Element', color: 'blanco', price: 27990, originalPrice: null, badge: null, stock: true, n: 7 },
+      { id: 208, name: 'Bolso tote de lona Llafkelen', sub: 'Bananos y bolsos', brand: 'Llafkelen', color: 'naranja', price: 8990, originalPrice: 10990, badge: PROMO('-18%'), stock: true, n: 8 },
+      { id: 209, name: 'Gorro bucket Maui and Sons', sub: 'Gorras y accesorios', brand: 'Maui and Sons', color: 'verde', price: 11990, originalPrice: null, badge: null, stock: true, n: 9 },
+    ],
+  },
+  jugueteria: {
+    title: 'Juguetería', tag: 'JUGUETE',
+    subs: ['Funko Pop', 'Muñecos de fieltro', 'ArmaCosplay', 'Coleccionables', 'Accesorios'],
+    brands: ['Funko', 'Bandai', 'Llafkelen'],
+    products: [
+      { id: 301, name: 'Funko Pop! edición urbana limitada', sub: 'Funko Pop', brand: 'Funko', color: 'naranja', price: 16990, originalPrice: 19990, badge: PROMO('-15%'), stock: true, n: 1 },
+      { id: 302, name: 'Funko Pop! músico clásico', sub: 'Funko Pop', brand: 'Funko', color: 'morado', price: 15990, originalPrice: null, badge: null, stock: true, n: 2 },
+      { id: 303, name: 'Funko Pop! deluxe edición', sub: 'Funko Pop', brand: 'Funko', color: 'azul', price: 22990, originalPrice: 26990, badge: PROMO('Oferta'), stock: true, n: 3 },
+      { id: 304, name: 'Muñeco de fieltro hecho a mano', sub: 'Muñecos de fieltro', brand: 'Llafkelen', color: 'rojo', price: 9990, originalPrice: null, badge: NEW, stock: true, n: 4 },
+      { id: 305, name: 'Kit ArmaCosplay espada foam', sub: 'ArmaCosplay', brand: 'Bandai', color: 'negro', price: 24990, originalPrice: null, badge: null, stock: true, n: 5 },
+      { id: 306, name: 'Figura de vinilo serie negra', sub: 'Coleccionables', brand: 'Bandai', color: 'negro', price: 21990, originalPrice: null, badge: null, stock: true, n: 6 },
+      { id: 307, name: 'Llavero coleccionable pack x3', sub: 'Accesorios', brand: 'Funko', color: 'amarillo', price: 6990, originalPrice: null, badge: null, stock: true, n: 7 },
+      { id: 308, name: 'Set coleccionable skater Llafkelen', sub: 'Coleccionables', brand: 'Llafkelen', color: 'negro', price: 13990, originalPrice: null, badge: NEW, stock: true, n: 8 },
+      { id: 309, name: 'Muñeco de fieltro edición graffiti', sub: 'Muñecos de fieltro', brand: 'Llafkelen', color: 'verde', price: 11990, originalPrice: null, badge: null, stock: true, n: 9 },
+    ],
+  },
+};
+
+function buildOfertas() {
+  const keys = ['arte', 'tabaqueria', 'vestuario', 'jugueteria'];
+  const products = [], subs = [], brands = [];
+  keys.forEach(k => CATEGORIES[k].products.forEach(p => {
+    if (p.originalPrice) {
+      products.push(Object.assign({}, p, { tag: CATEGORIES[k].tag }));
+      if (subs.indexOf(p.sub) < 0) subs.push(p.sub);
+      if (brands.indexOf(p.brand) < 0) brands.push(p.brand);
+    }
+  }));
+  return { title: 'Ofertas', tag: null, subs, brands, products };
+}
+
+function currentSlug() {
+  let slug = 'arte';
+  try { slug = new URLSearchParams(location.search).get('cat') || 'arte'; } catch (e) {}
+  return CATEGORIES[slug] || slug === 'ofertas' ? slug : 'arte';
+}
+
+function getCat() {
+  const slug = currentSlug();
+  if (slug === 'ofertas') return buildOfertas();
+  // Vestuario y Juguetería is a single combined category (matches the navbar).
+  if (slug === 'vestuario' || slug === 'jugueteria') {
+    const v = CATEGORIES.vestuario, j = CATEGORIES.jugueteria;
+    const products = v.products.map(p => Object.assign({}, p, { tag: v.tag }))
+      .concat(j.products.map(p => Object.assign({}, p, { tag: j.tag })));
+    return { title: 'Vestuario y Juguetería', tag: null, subs: v.subs.concat(j.subs), brands: v.brands.concat(j.brands), products: products };
+  }
+  const c = CATEGORIES[slug];
+  return { title: c.title, tag: c.tag, subs: c.subs, brands: c.brands, products: c.products.map(p => Object.assign({}, p, { tag: c.tag })) };
+}
+
+function cartAdd(item, qty) {
+  qty = qty || 1;
+  var s; try { s = JSON.parse(localStorage.getItem('llaf_checkout_v1')) || {}; } catch (e) { s = {}; }
+  var items = Array.isArray(s.items) ? s.items : [];
+  var ex = items.find(function(i){ return i.id === item.id; });
+  if (ex) ex.qty += qty;
+  else items.push({ id: item.id, name: item.name, variant: item.variant || '', unit: item.unit, qty: qty });
+  s.items = items;
+  try { localStorage.setItem('llaf_checkout_v1', JSON.stringify(s)); } catch (e) {}
+  return items.reduce(function(a,i){ return a + (i.qty||0); }, 0);
+}
+
+class Component extends DCLogic {
+  state = {
+    subs: {}, brands: {}, colors: {}, avail: {},
+    sort: 'vendido', page: 1,
+    cartCount: (function(){ try { var s = JSON.parse(localStorage.getItem('llaf_checkout_v1')) || {}; return Array.isArray(s.items) ? s.items.reduce(function(a,i){return a+(i.qty||0);},0) : 0; } catch(e){ return 0; } })(), toast: null, filtersOpen: false,
+  };
+
+  componentWillUnmount() { if (this._toastT) clearTimeout(this._toastT); }
+
+  toggle(group, val) {
+    this.setState(s => {
+      const m = { ...s[group] };
+      if (m[val]) delete m[val]; else m[val] = true;
+      return { [group]: m, page: 1 };
+    });
+  }
+
+  addToCart(p) {
+    const variant = [p.brand, p.color].filter(Boolean).join(' · ');
+    const count = cartAdd({ id: 'cat-' + p.id, name: p.name, variant: variant, unit: p.price }, 1);
+    this.setState({ cartCount: count, toast: { title: 'Agregado al carrito', body: p.name } });
+    if (this._toastT) clearTimeout(this._toastT);
+    this._toastT = setTimeout(() => this.setState({ toast: null }), 3000);
+  }
+
+  renderVals() {
+    const { subs, brands, colors, avail, sort } = this.state;
+    const hasSel = (m) => Object.keys(m).length > 0;
+
+    const cat = getCat();
+    const slug = currentSlug();
+    const navActive = slug === 'tabaqueria' ? 'tab' : (slug === 'vestuario' || slug === 'jugueteria') ? 'vest' : slug === 'arte' ? 'arte' : '';
+    let list = cat.products.slice();
+    if (hasSel(subs)) list = list.filter(p => subs[p.sub]);
+    if (hasSel(brands)) list = list.filter(p => brands[p.brand]);
+    if (hasSel(colors)) list = list.filter(p => colors[p.color]);
+    if (avail.stock) list = list.filter(p => p.stock);
+    if (avail.oferta) list = list.filter(p => p.originalPrice);
+
+    if (sort === 'menor') list = [...list].sort((a, b) => a.price - b.price);
+    else if (sort === 'mayor') list = [...list].sort((a, b) => b.price - a.price);
+    else if (sort === 'nuevo') list = [...list].sort((a, b) => (b.id) - (a.id));
+    else list = [...list].sort((a, b) => a.n - b.n);
+
+    const pageSize = 6;
+    const count = list.length;
+    const totalPages = Math.max(1, Math.ceil(count / pageSize));
+    const page = Math.min(this.state.page, totalPages);
+    const paged = list.slice((page - 1) * pageSize, page * pageSize);
+    const visibleProducts = paged.map(p => ({
+      image: PH,
+      name: p.name,
+      brand: p.brand,
+      category: p.tag || 'TIENDA',
+      price: p.price,
+      originalPrice: p.originalPrice,
+      badge: p.badge,
+      outOfStock: !p.stock,
+      onAdd: (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } this.addToCart(p); },
+    }));
+
+    const subOptions = cat.subs.map(s => ({ label: s, checked: !!subs[s], onChange: () => this.toggle('subs', s) }));
+    const brandOptions = cat.brands.map(b => ({ label: b, checked: !!brands[b], onChange: () => this.toggle('brands', b) }));
+    const colorOptions = COLORS.map(c => ({ color: c.hex, label: c.label, size: 28, active: !!colors[c.key], onClick: () => this.toggle('colors', c.key) }));
+    const availOptions = AVAIL.map(a => ({ label: a.label, checked: !!avail[a.key], onChange: () => this.toggle('avail', a.key) }));
+
+    const chips = [];
+    Object.keys(subs).forEach(k => chips.push({ label: k, onRemove: () => this.toggle('subs', k) }));
+    Object.keys(brands).forEach(k => chips.push({ label: k, onRemove: () => this.toggle('brands', k) }));
+    Object.keys(colors).forEach(k => {
+      const c = COLORS.find(x => x.key === k);
+      chips.push({ label: c ? c.label : k, onRemove: () => this.toggle('colors', k) });
+    });
+    Object.keys(avail).forEach(k => {
+      const a = AVAIL.find(x => x.key === k);
+      chips.push({ label: a ? a.label : k, onRemove: () => this.toggle('avail', k) });
+    });
+
+    const t = this.state.toast;
+    const navBase = 'display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:#FFFFFF;border:1px solid #E3E3E3;color:#191919;';
+    const pageBase = 'display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 8px;border-radius:8px;font-size:14px;font-weight:500;font-family:Roboto,sans-serif;cursor:pointer;transition:all 150ms ease;';
+    const pageButtons = Array.from({ length: totalPages }, (_, i) => i + 1).map(i => ({
+      label: i,
+      onClick: () => this.setState({ page: i }),
+      style: pageBase + (i === page
+        ? 'background:#191919;color:#FFFFFF;border:1px solid #191919;'
+        : 'background:#FFFFFF;color:#191919;border:1px solid #E3E3E3;'),
+    }));
+
+    return {
+      cartCount: this.state.cartCount,
+      catTitle: cat.title,
+      navActive,
+      resultLabel: count === 1 ? '1 producto' : count + ' productos',
+
+      asideDisplay: this.state.filtersOpen ? 'flex' : 'none',
+      filterBtnLabel: this.state.filtersOpen ? 'Ocultar filtros' : 'Mostrar filtros',
+      toggleFilters: () => this.setState(s => ({ filtersOpen: !s.filtersOpen })),
+
+      subOptions, brandOptions, colorOptions, availOptions,
+
+      sortValue: sort,
+      onSort: (e) => this.setState({ sort: e.target.value, page: 1 }),
+      sortOptions: [
+        { value: 'vendido', label: 'Más vendido' },
+        { value: 'menor', label: 'Menor precio' },
+        { value: 'mayor', label: 'Mayor precio' },
+        { value: 'nuevo', label: 'Más nuevo' },
+      ],
+
+      hasFilters: chips.length > 0,
+      activeChips: chips,
+      clearFilters: () => this.setState({ subs: {}, brands: {}, colors: {}, avail: {}, page: 1 }),
+
+      hasResults: count > 0,
+      noResults: count === 0,
+      visibleProducts,
+
+      showPager: totalPages > 1,
+      pageButtons,
+      onPrev: () => this.setState(s => ({ page: Math.max(1, s.page - 1) })),
+      onNext: () => this.setState(s => ({ page: Math.min(totalPages, s.page + 1) })),
+      prevStyle: navBase + (page <= 1 ? 'opacity:0.4;cursor:not-allowed;' : 'cursor:pointer;'),
+      nextStyle: navBase + (page >= totalPages ? 'opacity:0.4;cursor:not-allowed;' : 'cursor:pointer;'),
+
+      toastOpen: !!t,
+      toastTitle: t ? t.title : '',
+      toastBody: t ? t.body : '',
+      clearToast: () => this.setState({ toast: null }),
+    };
+  }
+}
+</script>
+</body>
+</html>

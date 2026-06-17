@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/styles.css">
+  <script src="_ds/llafkelen-design-system-adc01d9c-115e-46b6-8300-d4a75740aa23/_ds_bundle.js"></script>
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="prefetch" href="Home.dc.html">
+  <link rel="prefetch" href="categoria.dc.html">
+  <style>:root, :host { color-scheme: light; }</style>
+</helmet>
+
+<div style="background: #F2F2F0; min-height: 100vh; font-family: Roboto, system-ui, sans-serif; display: flex; flex-direction: column;">
+
+  <dc-import name="Navbar" cart-count="{{ cartCount }}" active="" hint-size="100%,64px"></dc-import>
+
+  <section style="flex: 1; max-width: 560px; margin: 0 auto; width: 100%; padding: 80px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px;">
+    <!-- flat illustration: spray tag 404 -->
+    <svg width="220" height="150" viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="14" y="96" width="192" height="10" rx="5" fill="#E3E3E3"></rect>
+      <text x="110" y="78" text-anchor="middle" font-family="Roboto, sans-serif" font-size="76" font-weight="700" fill="#191919">404</text>
+      <circle cx="180" cy="34" r="14" fill="#FF6C0A"></circle>
+      <rect x="172" y="20" width="16" height="9" rx="2" fill="#191919"></rect>
+      <line x1="180" y1="20" x2="180" y2="6" stroke="#FF6C0A" stroke-width="3" stroke-linecap="round"></line>
+      <circle cx="174" cy="12" r="2" fill="#FF6C0A"></circle>
+      <circle cx="186" cy="9" r="1.6" fill="#FF6C0A"></circle>
+      <circle cx="190" cy="16" r="1.6" fill="#FF6C0A"></circle>
+    </svg>
+
+    <h1 style="margin: 0; font-size: 36px; font-weight: 700; color: #191919;">Esta página no existe.</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #858585; max-width: 420px;">Puede que el producto haya sido descontinuado o la URL esté incorrecta.</p>
+
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 4px;">
+      <a href="Home.dc.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; background: #191919; color: #FFFFFF; border-radius: 8px; font-size: 15px; font-weight: 500; text-decoration: none; transition: background 150ms ease;" style-hover="background: #FF6C0A;">Volver al inicio</a>
+      <a href="categoria.dc.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; background: transparent; color: #191919; border: 2px solid #191919; border-radius: 8px; font-size: 15px; font-weight: 500; text-decoration: none; transition: background 150ms ease;" style-hover="background: #F0F0F0;">Ver todas las categorías</a>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  renderVals() { return { cartCount: 0 }; }
+}
+</script>
+</body>
+</html>

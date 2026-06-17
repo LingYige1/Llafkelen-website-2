@@ -1,0 +1,104 @@
+/* ============================================================
+   Llafkelen — responsive overrides
+   Desktop base styles are inline (paint immediately). These
+   media queries adjust layout at tablet/mobile breakpoints.
+   ============================================================ */
+
+/* ---------- NAVBAR ---------- */
+.r-burger { display: none; }
+@media (max-width: 920px) {
+  .r-nav-links { display: none !important; }
+  .r-burger { display: flex !important; }
+}
+@media (min-width: 921px) {
+  .r-mobile-panel { display: none !important; }
+}
+
+/* ---------- FOOTER ---------- */
+@media (max-width: 920px) {
+  .r-foot-grid { grid-template-columns: 1fr 1fr !important; gap: 32px 24px !important; }
+}
+@media (max-width: 560px) {
+  .r-foot-grid { grid-template-columns: 1fr !important; }
+  .r-foot-bottom { flex-direction: column !important; align-items: flex-start !important; }
+}
+
+/* ---------- generic section gutters ---------- */
+@media (max-width: 600px) {
+  .r-sec { padding-left: 16px !important; padding-right: 16px !important; }
+}
+
+/* ---------- HOME hero ---------- */
+@media (max-width: 900px) {
+  .r-hero { aspect-ratio: auto !important; height: auto !important; max-height: none !important; min-height: 440px !important; }
+  .r-hero-inner { padding-left: 24px !important; padding-right: 24px !important; }
+  .r-hero-h1 { font-size: 38px !important; }
+  .r-hero-sub { font-size: 16px !important; }
+}
+@media (max-width: 560px) {
+  .r-hero { min-height: 400px !important; }
+  .r-hero-h1 { font-size: 30px !important; }
+}
+
+/* ---------- HOME bento ---------- */
+@media (max-width: 900px) {
+  .r-bento { grid-template-columns: 1fr 1fr !important; grid-template-rows: none !important; grid-auto-rows: minmax(175px, auto) !important; }
+  .r-bento > a { grid-column: auto !important; grid-row: auto !important; min-height: 175px !important; }
+  .r-bento > .r-bento-big { grid-column: 1 / -1 !important; min-height: 240px !important; }
+  .r-bento > .r-bento-wide { grid-column: 1 / -1 !important; }
+}
+@media (max-width: 560px) {
+  .r-bento { grid-template-columns: 1fr !important; }
+  .r-bento > a { min-height: 160px !important; }
+  .r-bento > .r-bento-big { min-height: 220px !important; }
+}
+
+/* ---------- HOME best-sellers ---------- */
+@media (max-width: 900px) {
+  /* native horizontal scroll on mobile/tablet — disables the JS transform paging */
+  .r-best-viewport { overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .r-best-viewport::-webkit-scrollbar { display: none; }
+  .r-best-track { transform: none !important; gap: 16px !important; padding-bottom: 4px; }
+  .r-best-card { flex: 0 0 300px !important; scroll-snap-align: start; }
+  .r-best-arrow { display: none !important; }
+}
+@media (max-width: 560px) {
+  .r-best-card { flex: 0 0 78vw !important; }
+}
+
+/* ---------- HOME blog / faq ---------- */
+@media (max-width: 860px) {
+  .r-blog { grid-template-columns: 1fr !important; }
+  .r-faq { grid-template-columns: 1fr !important; }
+  .r-blogfeat { grid-template-columns: 1fr !important; }
+}
+
+/* ---------- CATEGORIA ---------- */
+@media (min-width: 901px) {
+  .r-cat-side { display: flex !important; }
+  .r-filterbtn { display: none !important; }
+}
+@media (max-width: 900px) {
+  .r-cat { grid-template-columns: 1fr !important; }
+  .r-cat-side { position: static !important; top: auto !important; }
+  .r-cat-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 520px) {
+  .r-cat-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ---------- PRODUCTO ---------- */
+@media (max-width: 900px) {
+  .r-prod { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .r-rel { grid-template-columns: repeat(2, 1fr) !important; }
+  .r-rev { grid-template-columns: 1fr !important; gap: 28px !important; }
+}
+@media (max-width: 520px) {
+  .r-rel { grid-template-columns: 1fr !important; }
+}
+
+/* ---------- CHECKOUT ---------- */
+@media (max-width: 860px) {
+  .r-co { grid-template-columns: 1fr !important; }
+  .r-co-sum { position: static !important; top: auto !important; }
+}
